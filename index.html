@@ -361,21 +361,14 @@
       color: var(--accent);
     }
 
-    /* 5. 専門性の証拠（左右2カラム＋円形プロフィール＋3バッジ） */
+    /* 5. 専門性の証拠（テキスト主体＋3バッジ） */
     .profile-layout {
-      display: grid;
-      grid-template-columns: 300px 1fr;
-      gap: 48px;
-      align-items: center;
+      display: block;
     }
 
-    .avatar-circle {
-      width: 240px;
-      height: 240px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 5px solid var(--sub);
-      margin: 0 auto;
+    .profile-lead {
+      max-width: 780px;
+      margin: 0;
     }
 
     .badge-row {
@@ -652,7 +645,6 @@
 
       .card-grid-3,
       .ba-grid,
-      .profile-layout,
       .badge-row,
       .case-grid,
       .voice-grid,
@@ -760,14 +752,11 @@
     <div class="container">
       <h2 class="section-heading">AIまかせじゃない。人が間に入るから安心</h2>
       <div class="profile-layout">
-        <img class="avatar-circle" src="src/profile.jpg" alt="代表 水野心">
-        <div>
-          <p>代表の水野心です。FateMateでは、日時や雰囲気でイベントを選んだあと、自動返信やAIだけに任せず、人がお店を予約して詳細を連絡します。同性も異性も複数人で集まるため、友達作りから始められます。</p>
-          <div class="badge-row">
-            <img src="src/badge-1.png" alt="実績バッジ">
-            <img src="src/badge-2.png" alt="継続運営バッジ">
-            <img src="src/badge-3.png" alt="安心の約束バッジ">
-          </div>
+        <p class="profile-lead">FateMateでは、日時や雰囲気でイベントを選んだあと、自動返信やAIだけに任せず、人がお店を予約して詳細を連絡します。同性も異性も複数人で集まるため、友達作りから始められます。</p>
+        <div class="badge-row">
+          <img src="src/badge-1.png" alt="実績バッジ">
+          <img src="src/badge-2.png" alt="継続運営バッジ">
+          <img src="src/badge-3.png" alt="安心の約束バッジ">
         </div>
       </div>
     </div>
