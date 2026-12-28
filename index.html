@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FateMate | 大学生・専門学生のための食事会・飲み会イベント</title>
+  <style>
+    :root {
+      --main: #2B2118;
+      --sub: #F7EDE2;
+      --accent: #FF7A00;
+      --accent-dark: #E87A1E;
+      --bg: #FFFFFF;
+      --text-heading: #1F1916;
+      --text-body: #3A322D;
+      --text-note: #7A7068;
+      --border: #E8DDD2;
+      --container-max: 1120px;
+      --hero-inner-max: 1340px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0 0 72px;
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+      font-size: 17px;
+      line-height: 1.8;
+      color: var(--text-body);
+      background-color: var(--bg);
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* 1. ヘッダー */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--main);
+      color: #FFFFFF;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .header-inner {
+      max-width: var(--hero-inner-max);
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: 0.04em;
+    }
+
+    .brand img {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 14px;
+    }
+
+    .header-contact {
+      color: #F7EDE2;
+      white-space: nowrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 28px;
+      border-radius: 999px;
+      background-color: var(--accent);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 16px;
+      line-height: 1.4;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: scale(1.02);
+      background-color: var(--accent-dark);
+    }
+
+    .btn-sm {
+      padding: 9px 18px;
+      font-size: 14px;
+    }
+
+    /* 共通セクション */
+    .section {
+      position: relative;
+      isolation: isolate;
+      padding: 96px 24px;
+      overflow: hidden;
+    }
+
+    .section--white {
+      background-color: var(--bg);
+    }
+
+    .section--cream {
+      background-color: var(--sub);
+    }
+
+    .section--dark {
+      background-color: var(--main);
+      color: #FFFFFF;
+    }
+
+    .container {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-heading {
+      font-size: clamp(26px, 3.2vw, 40px);
+      line-height: 1.3;
+      color: var(--text-heading);
+      margin: 0 0 28px;
+      font-weight: 800;
+    }
+
+    .section--dark .section-heading {
+      color: #FFFFFF;
+    }
+
+    /* 装飾レイヤー（常に背面 z-index: -1） */
+    .decor-blob {
+      position: absolute;
+      z-index: -1;
+      pointer-events: none;
+      animation: float 12s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-18px) rotate(3deg); }
+    }
+
+    /* スクロールフェードイン（1段のみ） */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 2. ヒーローセクション（フルブリード） */
+    .hero {
+      position: relative;
+      isolation: isolate;
+      width: 100%;
+      max-width: none;
+      min-height: 760px;
+      height: 80vh;
+      display: flex;
+      align-items: center;
+      padding: 48px 24px;
+      background-color: var(--bg);
+      overflow: hidden;
+    }
+
+    .hero-blob {
+      width: 680px;
+      height: 680px;
+      top: -120px;
+      left: -140px;
+      opacity: 0.6;
+      background: url("src/blob-top.png") center / contain no-repeat;
+    }
+
+    .hero-inner {
+      max-width: var(--hero-inner-max);
+      width: 100%;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 45fr 55fr;
+      align-items: center;
+      gap: 40px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      background-color: var(--sub);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 4.2vw, 60px);
+      line-height: 1.2;
+      color: var(--text-heading);
+      margin: 0 0 18px;
+      font-weight: 800;
+    }
+
+    .hero-sub {
+      font-size: 18px;
+      margin: 0 0 24px;
+      color: var(--text-body);
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .hero-badge {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--main);
+      border: 1px solid var(--accent);
+      background-color: #FFFFFF;
+      padding: 6px 12px;
+      border-radius: 8px;
+    }
+
+    .hero-media {
+      height: 100%;
+      min-height: 460px;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 20px 44px rgba(43, 33, 24, 0.12);
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      min-height: 460px;
+      object-fit: cover;
+    }
+
+    /* セクション区切り装飾 */
+    .section-divider {
+      height: 28px;
+      width: 100%;
+      background: var(--sub) url("src/blob-top.png") center / 180px 28px repeat-x;
+      opacity: 0.35;
+    }
+
+    /* 3. 悩みへの共感（リピート背景＋カード型） */
+    .pain-section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background-image: url("src/blob-top.png");
+      background-repeat: repeat;
+      background-size: 220px 220px;
+      opacity: 0.06;
+      pointer-events: none;
+    }
+
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .pain-card {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+    }
+
+    .pain-num {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      margin-bottom: 8px;
+    }
+
+    .pain-card h3 {
+      margin: 0 0 10px;
+      font-size: 20px;
+      color: var(--text-heading);
+    }
+
+    /* 4. 解決の約束（左右2カラム対比） */
+    .ba-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .ba-box {
+      background-color: #FFFFFF;
+      border-radius: 20px;
+      padding: 32px;
+      border: 1px solid var(--border);
+    }
+
+    .ba-box--after {
+      border-color: var(--accent);
+      box-shadow: 0 12px 28px rgba(255, 122, 0, 0.12);
+    }
+
+    .ba-label {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--accent-dark);
+      margin-bottom: 8px;
+    }
+
+    .ba-arrow {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    /* 5. 専門性の証拠（左右2カラム＋円形プロフィール＋3バッジ） */
+    .profile-layout {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .avatar-circle {
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid var(--sub);
+      margin: 0 auto;
+    }
+
+    .badge-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .badge-row img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    /* 6. お客さまの声・実績（タイル＋斜めカット1枚＋円形顔写真） */
+    .case-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+
+    .case-card {
+      background-color: #FFFFFF;
+      border-radius: 24px;
+      padding: 20px;
+      border: 1px solid var(--border);
+    }
+
+    .case-img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 24px;
+      margin-bottom: 16px;
+    }
+
+    /* 1枚だけ斜めカット（clip-path）で単調さを回避 */
+    .case-img--skew {
+      border-radius: 0;
+      clip-path: polygon(0 0, 100% 6%, 100% 100%, 0 94%);
+    }
+
+    .voice-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .voice-card {
+      background-color: #FFFFFF;
+      border-radius: 20px;
+      padding: 24px;
+      border: 1px solid var(--border);
+    }
+
+    .voice-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .voice-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .voice-meta {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-heading);
+    }
+
+    /* 7. 料金・サービス内容（左右2カラムボックス） */
+    .price-box {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 36px;
+      align-items: center;
+      background-color: var(--sub);
+      border-radius: 24px;
+      padding: 40px;
+      border: 2px solid var(--accent);
+    }
+
+    .price-figure {
+      text-align: center;
+      background-color: #FFFFFF;
+      border-radius: 20px;
+      padding: 28px 16px;
+    }
+
+    .price-num {
+      font-size: 56px;
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--accent-dark);
+    }
+
+    .price-list {
+      list-style: none;
+      margin: 0 0 14px;
+      padding: 0;
+    }
+
+    .price-list li {
+      padding: 8px 0 8px 28px;
+      position: relative;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .price-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 16px;
+      width: 14px;
+      height: 8px;
+      border-left: 3px solid var(--accent);
+      border-bottom: 3px solid var(--accent);
+      transform: rotate(-45deg);
+    }
+
+    .note {
+      font-size: 13px;
+      color: var(--text-note);
+      margin: 0;
+    }
+
+    /* 8. 申し込みまでの流れ（3ステップ横並び） */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .step-item {
+      background-color: #FFFFFF;
+      border-radius: 20px;
+      padding: 28px;
+      border-top: 5px solid var(--accent);
+    }
+
+    .step-no {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--accent-dark);
+      margin-bottom: 6px;
+    }
+
+    /* 9. よくある反論への答え（Q&Aリスト） */
+    .faq-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .faq-item {
+      background-color: var(--sub);
+      border-radius: 16px;
+      padding: 24px 28px;
+    }
+
+    .faq-q {
+      font-weight: 800;
+      color: var(--text-heading);
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
+
+    .faq-a {
+      margin: 0;
+    }
+
+    /* 10. 申し込みボタン（背景色反転帯） */
+    .cta-band {
+      text-align: center;
+    }
+
+    .cta-band p {
+      max-width: 640px;
+      margin: 0 auto 28px;
+      color: #F7EDE2;
+    }
+
+    /* 11. フッター */
+    .site-footer {
+      background-color: #1D1610;
+      color: #F7EDE2;
+      padding: 56px 24px;
+    }
+
+    .footer-grid {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 32px;
+      font-size: 15px;
+    }
+
+    .footer-grid a {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    /* スマホ固定ボトムCTA */
+    .sticky-cta {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 90;
+      background-color: rgba(255, 255, 255, 0.96);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .sticky-cta .btn {
+      flex: 1;
+      max-width: 320px;
+      padding: 12px 16px;
+      font-size: 14px;
+    }
+
+    .sticky-cta .btn--outline {
+      background-color: #FFFFFF;
+      color: var(--main);
+      border: 1.5px solid var(--main);
+    }
+
+    /* レスポンシブ（768px以下は1カラム） */
+    @media (max-width: 768px) {
+      .section {
+        padding: 64px 20px;
+      }
+
+      .section-heading {
+        font-size: clamp(26px, 7vw, 32px);
+      }
+
+      .header-contact {
+        display: none;
+      }
+
+      .hero {
+        height: auto;
+        min-height: 0;
+        padding: 40px 20px 56px;
+      }
+
+      .hero-inner {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .hero h1 {
+        font-size: clamp(32px, 8.5vw, 40px);
+      }
+
+      .hero-media,
+      .hero-media img {
+        min-height: 280px;
+      }
+
+      .card-grid-3,
+      .ba-grid,
+      .profile-layout,
+      .badge-row,
+      .case-grid,
+      .voice-grid,
+      .price-box,
+      .steps-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .ba-arrow {
+        transform: rotate(90deg);
+        text-align: center;
+      }
+
+      .price-box {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. ヘッダー -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top">
+        <img src="src/logo.png" alt="FateMate ロゴ">
+        <span>FateMate</span>
+      </a>
+      <div class="header-actions">
+        <a class="header-contact" href="mailto:20261218fatemate@gmail.com">20261218fatemate@gmail.com</a>
+        <a class="btn btn-sm" href="#cta-apply">参加・相談する</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. ヒーローセクション -->
+  <section id="top" class="hero">
+    <div class="decor-blob hero-blob" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div>
+        <span class="hero-kicker">関東の大学生・専門学生向け 複数人イベント</span>
+        <h1>一期一会の出会いから百期百会の関係を</h1>
+        <p class="hero-sub">「条件」ではなく「雰囲気」で選べる、友達と一緒に行ける食事会・飲み会です。</p>
+        <div class="hero-badges">
+          <span class="hero-badge">基本料金 無料</span>
+          <span class="hero-badge">人がお店を予約</span>
+          <span class="hero-badge">友達と参加OK</span>
+        </div>
+        <a class="btn" href="#flow">イベントの流れを見る</a>
+      </div>
+      <div class="hero-media">
+        <img src="src/fv.jpg" alt="カフェで笑顔で乾杯する大学生・専門学生グループ">
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider" aria-hidden="true"></div>
+
+  <!-- 3. 悩みへの共感 -->
+  <section class="section section--cream pain-section reveal">
+    <div class="container">
+      <h2 class="section-heading">アプリがしんどい気持ち、すごくわかるよ</h2>
+      <div class="card-grid-3">
+        <article class="pain-card">
+          <div class="pain-num">不安 01</div>
+          <h3>サークル引退で出会いが減った</h3>
+          <p>大学3年生になって部活やサークルを引退すると、いつものメンバーとしか会わなくなる。</p>
+        </article>
+        <article class="pain-card">
+          <div class="pain-num">不安 02</div>
+          <h3>一対一や値踏みされるのが怖い</h3>
+          <p>知らない人と一対一で会うのは気まずいし、条件だけで比べられる感覚はつらい。</p>
+        </article>
+        <article class="pain-card">
+          <div class="pain-num">不安 03</div>
+          <h3>利用料金が高くて続かない</h3>
+          <p>学生の財布事情では、毎月の課金や高い参加費を出し続けるのはむずかしい。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 解決の約束（Before → After） -->
+  <section class="section section--white reveal">
+    <div class="container">
+      <h2 class="section-heading">いつものメンバーだけから、気の合う仲間へ</h2>
+      <div class="ba-grid">
+        <div class="ba-box">
+          <div class="ba-label">BEFORE</div>
+          <p>授業とバイトの往復。決まった友達としかご飯に行かず、新しい知り合いがふえない毎日。</p>
+        </div>
+        <div class="ba-arrow" aria-hidden="true">-&gt;</div>
+        <div class="ba-box ba-box--after">
+          <div class="ba-label">AFTER</div>
+          <p>何回かイベントに参加して、気が合う同性の友達や、自然体で話せる異性の知り合いができた。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 自分の専門性の証拠 -->
+  <section class="section section--cream reveal">
+    <div class="decor-blob" style="width:420px;height:420px;right:-120px;bottom:-120px;opacity:0.2;background:url('src/blob-top.png') center/contain no-repeat;" aria-hidden="true"></div>
+    <div class="container">
+      <h2 class="section-heading">AIまかせじゃない。人が間に入るから安心</h2>
+      <div class="profile-layout">
+        <img class="avatar-circle" src="src/profile.jpg" alt="代表 水野心">
+        <div>
+          <p>代表の水野心です。FateMateでは、日時や雰囲気でイベントを選んだあと、自動返信やAIだけに任せず、人がお店を予約して詳細を連絡します。同性も異性も複数人で集まるため、友達作りから始められます。</p>
+          <div class="badge-row">
+            <img src="src/badge-1.png" alt="実績バッジ">
+            <img src="src/badge-2.png" alt="継続運営バッジ">
+            <img src="src/badge-3.png" alt="安心の約束バッジ">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. お客さまの声・実績 -->
+  <section class="section section--white reveal">
+    <div class="container">
+      <h2 class="section-heading">ひと足先に参加した学生のリアルな声</h2>
+      <div class="case-grid">
+        <article class="case-card">
+          <img class="case-img" src="src/case-1.jpg" alt="居酒屋での複数人食事会の様子">
+          <p><strong>渋谷・夕食会</strong>：同性2人・異性2人の4名卓で、最初の5分から会話がはずんだ。</p>
+        </article>
+        <article class="case-card">
+          <img class="case-img case-img--skew" src="src/case-2.jpg" alt="カフェランチ会の様子">
+          <p><strong>新宿・ランチ会</strong>：お酒を飲まない学生も参加しやすく、趣味の合う友人ができた。</p>
+        </article>
+        <article class="case-card">
+          <img class="case-img" src="src/case-3.jpg" alt="ダイニングバルでの交流会の様子">
+          <p><strong>池袋・飲み会</strong>：幹事役をやらなくてよいので、当日は話すことだけに集中できた。</p>
+        </article>
+      </div>
+      <div class="voice-grid">
+        <article class="voice-card">
+          <div class="voice-head">
+            <img class="voice-avatar" src="src/voice-1.jpg" alt="大学3年 男子">
+            <div class="voice-meta">大学3年・男子（関東）</div>
+          </div>
+          <p>友達と一緒に行けたから緊張がほぐれた。アプリよりずっと気楽に話せた。</p>
+        </article>
+        <article class="voice-card">
+          <div class="voice-head">
+            <img class="voice-avatar" src="src/voice-2.jpg" alt="専門2年 女子">
+            <div class="voice-meta">専門2年・女子（関東）</div>
+          </div>
+          <p>一対一じゃないのが安心。お店の連絡も人がしてくれるので迷わなかった。</p>
+        </article>
+        <article class="voice-card">
+          <div class="voice-head">
+            <img class="voice-avatar" src="src/voice-3.jpg" alt="大学2年 男子">
+            <div class="voice-meta">大学2年・男子（関東）</div>
+          </div>
+          <p>基本無料なのがありがたい。まずは同性の友達を増やしたい人にも合う。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. 料金・サービス内容 -->
+  <section class="section section--cream reveal">
+    <div class="container">
+      <h2 class="section-heading">基本料金は無料。あとは当日行くだけ！</h2>
+      <div class="price-box">
+        <div class="price-figure">
+          <div>基本手数料</div>
+          <div class="price-num">0円</div>
+        </div>
+        <div>
+          <ul class="price-list">
+            <li>日時・大まかな場所・条件からイベントを選べる</li>
+            <li>参加ボタン後、運営がお店を予約して詳細を連絡</li>
+            <li>友達との同時参加も、複数人グループでの交流も可能</li>
+          </ul>
+          <p class="note">※飲食代は各自負担です。人気のイベントでは手数料が発生する場合があります。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. 申し込みまでの流れ -->
+  <section id="flow" class="section section--white reveal">
+    <div class="container">
+      <h2 class="section-heading">たった3ステップで参加完了</h2>
+      <div class="steps-grid">
+        <div class="step-item">
+          <div class="step-no">STEP 01</div>
+          <h3>イベントを選ぶ</h3>
+          <p>日時・エリア・雰囲気を見て、行きたい食事会や飲み会を選びます。</p>
+        </div>
+        <div class="step-item">
+          <div class="step-no">STEP 02</div>
+          <h3>参加ボタンを押す</h3>
+          <p>運営がお店を予約し、店名や集合時間などの詳細を連絡します。</p>
+        </div>
+        <div class="step-item">
+          <div class="step-no">STEP 03</div>
+          <h3>当日お店に行くだけ</h3>
+          <p>幹事の手間なしで当日集合。新しい仲間との時間を楽しめます。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. よくある反論への答え -->
+  <section class="section section--cream reveal">
+    <div class="container">
+      <h2 class="section-heading">申し込む前の「ちょっと待って」に答えます</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <p class="faq-q">Q. マッチングアプリでよくない？</p>
+          <p class="faq-a">A. いきなり一対一だと怖いし、目的が合わない人も混ざりがちです。FateMateは同性も異性も複数人で集まるため、安心して参加できます。</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">Q. 利用料金が高そう</p>
+          <p class="faq-a">A. 社会人に比べてお金をかけにくい大学生・専門学生のために、基本料金は無料です（飲食代は別、人気イベントのみ手数料の可能性あり）。</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-q">Q. 予約や連絡が面倒くさそう</p>
+          <p class="faq-a">A. 参加ボタンを押したあとは、人がお店を予約して詳細を送ります。当日はお店に行くだけです。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. 申し込みボタン -->
+  <section id="cta-apply" class="section section--dark cta-band reveal">
+    <div class="container">
+      <h2 class="section-heading">まずは気になるイベントをのぞいてみよう</h2>
+      <p>一人でも、友達と一緒でも大丈夫です。質問や参加希望はInstagramのDMまたはメールから気軽にどうぞ。</p>
+      <a class="btn" href="https://www.instagram.com/fate_mate1125/" target="_blank" rel="noopener noreferrer">InstagramのDMで相談する</a>
+    </div>
+  </section>
+
+  <!-- 11. フッター -->
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div>
+        <p><strong>FateMate</strong></p>
+        <p>代表者：水野心</p>
+        <p>ご質問がある方はぜひお気軽にメールかInstagramのDMをしてください。</p>
+      </div>
+      <div>
+        <p>メール：<a href="mailto:20261218fatemate@gmail.com">20261218fatemate@gmail.com</a></p>
+        <p>Instagram：<a href="https://www.instagram.com/fate_mate1125/" target="_blank" rel="noopener noreferrer">https://www.instagram.com/fate_mate1125/</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- スマホ固定導線 -->
+  <div class="sticky-cta" aria-label="固定アクションバー">
+    <a class="btn btn--outline" href="#flow">流れを見る</a>
+    <a class="btn" href="https://www.instagram.com/fate_mate1125/" target="_blank" rel="noopener noreferrer">DMで聞く</a>
+  </div>
+
+  <script>
+    const targets = document.querySelectorAll(".reveal");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    targets.forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>
